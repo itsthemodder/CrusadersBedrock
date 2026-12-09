@@ -1161,6 +1161,20 @@
     .cbx-cz .k1, .cbx-cz .k2{ animation-duration:3.8s !important; }
     .cbx-cz:hover .k1, .cbx-cz:hover .k2{ animation-duration:1.4s !important; }
   }
+  /* gif showcase */
+  .gx{ max-width:900px; margin:18px 0 4px; }
+  .gx-frame{ position:relative; width:100%; aspect-ratio:854/384; background:#000; border:2px solid #000; box-shadow:0 0 0 2px var(--gold-dim), 0 14px 30px rgba(0,0,0,.35); overflow:hidden; touch-action:pan-y; outline:none; }
+  .gx-frame:focus-visible{ box-shadow:0 0 0 2px var(--gold), 0 14px 30px rgba(0,0,0,.35); }
+  .gx-frame img{ display:block; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .35s ease; user-select:none; -webkit-user-drag:none; }
+  .gx-frame img.on{ opacity:1; }
+  .gx-bar{ position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(0,0,0,.55); }
+  .gx-bar i{ display:block; height:100%; width:0; background:var(--gold); }
+  .gx-cap{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:14px 2px 2px; }
+  .gx-title{ font-family:'MC Bold', serif; font-weight:700; font-size:1.15rem; color:var(--text); }
+  .gx-count{ font-family:'MC Regular', monospace; font-size:0.8rem; color:var(--stone); }
+  .gx .slider-nav{ margin-top:12px; }
+  .gx .slider-dots{ flex-wrap:wrap; justify-content:center; }
+  @media (prefers-reduced-motion: reduce){ .gx-frame img{ transition:none; } }
 </style>
 </head>
 <body>
@@ -1256,6 +1270,7 @@
 
     <a href="#abilities">Abilities</a>
     <a href="#gameplay">Gameplay</a>
+    <a href="#showcase">Showcase</a>
     <a href="#changelog">Changelog</a>
     <a href="#known-issues">Known Issues</a>
     <a href="#qol">QOL</a>
@@ -2113,6 +2128,24 @@
       </ul>
     </section>
 
+    <section id="showcase" class="reveal bg-wash bg-green">
+      <div class="section-head"><span class="rune">§04.1</span><h2>Showcase</h2></div>
+      <p class="muted">Short clips of the addon in action. They cycle on their own, or use the arrows, dots or swipe.</p>
+      <div class="gx" id="gx">
+        <div class="gx-frame" id="gx-frame" tabindex="0" aria-label="Addon GIF showcase">
+          <img id="gx-img" alt="" width="854" height="384" decoding="async" draggable="false">
+          <div class="gx-bar"><i id="gx-fill"></i></div>
+        </div>
+        <div class="gx-cap"><span class="gx-title" id="gx-title"></span><span class="gx-count" id="gx-count"></span></div>
+        <div class="slider-nav">
+          <button type="button" class="slider-nav-btn" id="gx-prev" aria-label="Previous GIF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="slider-dots" id="gx-dots"></div>
+          <button type="button" class="slider-nav-btn" id="gx-next" aria-label="Next GIF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+          <button type="button" class="slider-nav-btn" id="gx-pp" aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="18"></line></svg></button>
+        </div>
+      </div>
+    </section>
+
 
 
     <section id="changelog" class="reveal bg-wash bg-green">
@@ -2946,5 +2979,42 @@
   })();
 </script>
 
+<script>
+(function(){
+var F=[["CopperHoe","Copper Hoe"],["CrusShell_Richoche","CrusShell Richoche"],["CrusShell_spectate","CrusShell Spectate"],["Drone","Drone"],["Entity_posess","Entity Possess"],["GoldHoe","Gold Hoe"],["NetheriteHoe","Netherite Hoe"],["Shell_tp","Shell Teleport"],["TreeChop","Tree Chop"],["Turret","Turret"]],P="GIFs/",T=7000;
+var $=function(x){return document.getElementById(x)},fr=$("gx-frame"),im=$("gx-img"),fl=$("gx-fill"),ti=$("gx-title"),ct=$("gx-count"),dw=$("gx-dots"),pp=$("gx-pp");
+if(!fr)return;
+var i=0,tm=0,paused=false,vis=false,hov=false,started=false,pre=null,errs=0,sx=null,io=null,dots=[];
+var PA=pp.innerHTML,PL='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="7 5 19 12 7 19"></polygon></svg>';
+F.forEach(function(f,n){var b=document.createElement("button");b.type="button";b.className="slider-dot";b.setAttribute("aria-label",f[1]);b.onclick=function(){snd();go(n)};dw.appendChild(b);dots.push(b)});
+function snd(){try{SoundFX.tab()}catch(e){}}
+function stop(){clearTimeout(tm);tm=0;fl.style.transition="none";fl.style.width="0"}
+function run(){stop();if(paused||!vis||hov||document.hidden||!started)return;void fl.offsetWidth;fl.style.transition="width "+T+"ms linear";fl.style.width="100%";tm=setTimeout(function(){go(i+1)},T)}
+function go(n){
+  i=(n+F.length)%F.length;stop();
+  dots.forEach(function(d,k){d.classList.toggle("active",k===i)});
+  ti.textContent=F[i][1];ct.textContent=String(i+1).padStart(2,"0")+" / "+F.length;
+  im.classList.remove("on");
+  im.onload=function(){errs=0;im.classList.add("on");run();nxt()};
+  im.onerror=function(){if(++errs<F.length)tm=setTimeout(function(){go(i+1)},600)};
+  im.src=P+F[i][0]+".gif";
+}
+function nxt(){pre=new Image();pre.onload=pre.onerror=function(){pre=null};pre.src=P+F[(i+1)%F.length][0]+".gif"} // (warm the next gif only)
+$("gx-prev").onclick=function(){snd();go(i-1)};
+$("gx-next").onclick=function(){snd();go(i+1)};
+pp.onclick=function(){snd();paused=!paused;pp.innerHTML=paused?PL:PA;pp.setAttribute("aria-label",paused?"Play":"Pause");paused?stop():run()};
+fr.onpointerenter=function(e){if(e.pointerType==="mouse"){hov=true;stop()}};
+fr.onpointerleave=function(e){if(e.pointerType==="mouse"){hov=false;run()}};
+fr.onpointerdown=function(e){sx=e.clientX};
+fr.onpointerup=function(e){if(sx!==null&&Math.abs(e.clientX-sx)>40){snd();go(i+(e.clientX<sx?1:-1))}sx=null};
+fr.onpointercancel=function(){sx=null};
+fr.onkeydown=function(e){if(e.key==="ArrowRight"){snd();go(i+1)}else if(e.key==="ArrowLeft"){snd();go(i-1)}};
+function vc(){document.hidden?stop():run()}
+document.addEventListener("visibilitychange",vc);
+io=new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&!started){started=true;go(0)}else if(vis)run();else stop()},{threshold:.3});
+io.observe(fr);
+window.addEventListener("pagehide",function(){stop();io.disconnect();document.removeEventListener("visibilitychange",vc);pre=null;im.onload=im.onerror=null});
+})();
+</script>
 </body>
 </html>
