@@ -6,7 +6,7 @@ https://itsthemodder.github.io/CrusadersBedrock/
 ⚙️ Customiser: https://itsthemodder.github.io/CB-Costomiser/
 
 (a little thing to know is if you are minecraft version 26.40 and below use 
-BEHv220 with Res12 BUT IF you are on latest versions of above just download the newest [res & Beh] or just use my website to get the newest version of [.MCADDON] directly)
+BEHv220 & Res12 BUT IF you are on latest versions of above just download the newest [res & Beh] or just use my website to get the newest version of [.MCADDON] directly)
 
 (I'll put some icons so y'all can concentrate:)
 
